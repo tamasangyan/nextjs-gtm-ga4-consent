@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or privacy vulnerability privately
+    url: https://github.com/tamasangyan/nextjs-gtm-ga4-consent/security/advisories/new
+    about: Do not report vulnerabilities, leaked identifiers or personal data in a public issue.

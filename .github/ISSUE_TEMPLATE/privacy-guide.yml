@@ -1,0 +1,58 @@
+name: Privacy guide improvement
+description: Suggest a correction or clearer procedure for a personalization, legal, technical or operations guide. Do not include real evidence, contracts or personal data.
+title: "[Privacy guide]: "
+labels:
+  - docs
+  - privacy
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for public guide corrections (for example clarifying a procedure, a broken reference or a missing definition of done). **Never include actual consent receipts, request logs, contracts, account screenshots, network captures, personal data or live identifiers.** Public issues are not a place to record deployment evidence or seek legal advice about a real incident; report security or privacy vulnerabilities privately per SECURITY.md.
+  - type: input
+    id: guide
+    attributes:
+      label: Guide ID and section
+      placeholder: e.g. L03 Cookie notice and preference review, T01, operations/launch
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: Type of change
+      options:
+        - Clarify an existing procedure
+        - Correct inaccurate or outdated information
+        - Add a missing failure action or evidence field
+        - Update a reference or checked date
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What is unclear, missing or inaccurate
+      description: Describe the public guide text, not a real deployment or person.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested change
+      description: Include jurisdiction or context if relevant, without identifying a real controller or deployment.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Authoritative references
+      description: Link primary sources (legislation, authority guidance, vendor documentation) with the date checked. Do not cite blogs as authority.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I did not include personal data, real consent evidence, contracts, account screenshots, captures or live identifiers.
+          required: true
+        - label: I understand this public issue cannot close a deployment's private launch gate or provide legal advice.
+          required: true

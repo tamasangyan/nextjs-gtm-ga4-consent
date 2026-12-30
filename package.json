@@ -1,0 +1,21 @@
+{
+  "name": "nextjs-gtm-ga4-consent",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A Next.js example for consent-gated GA4 through Google Tag Manager, with setup, verification and GDPR operations guides on GitHub Pages.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev:docs": "pnpm --filter @nextjs-gtm-ga4-consent/docs dev",
+    "build:docs": "pnpm --filter @nextjs-gtm-ga4-consent/docs build",
+    "preview:docs": "pnpm --filter @nextjs-gtm-ga4-consent/docs preview",
+    "check:links": "node scripts/check-links.mjs",
+    "check:public-content": "node scripts/check-public-content.mjs",
+    "check:docs": "pnpm typecheck && pnpm build:docs && pnpm check:links && pnpm check:contract && pnpm check:public-content && node scripts/smoke-subpath.mjs",
+    "typecheck": "pnpm --filter @nextjs-gtm-ga4-consent/docs check",
+    "check:contract": "node scripts/check-contract.mjs"
+  }
+}

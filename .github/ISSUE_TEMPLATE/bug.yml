@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a reproducible problem in the docs or the example. Never include personal data or live identifiers.
+title: "[Bug]: "
+labels:
+  - docs
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. **Do not include personal data, real consent records, live GTM/GA4 IDs, cookies, account screenshots, contracts or network captures.** Replace identifiers with placeholders such as `GTM-XXXXXXX` and `G-XXXXXXXXXX`.
+
+        Report security or privacy vulnerabilities privately as described in SECURITY.md instead of opening a public issue.
+  - type: input
+    id: area
+    attributes:
+      label: Affected guide, issue ID or app area
+      placeholder: e.g. compliance/legal L04, implementation/tracking, docs build
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Describe the actual result with synthetic data only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Reference the relevant contract, guide or issue acceptance criterion if known.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a fresh profile and synthetic fixtures. Do not paste real cookies, URLs with identifiers or screenshots of accounts.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: e.g. Node 24.13, pnpm 12.30.1, Chromium 000, macOS/Linux/Windows
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I used synthetic data only and removed live identifiers, cookies, personal data and private captures.
+          required: true
+        - label: I checked existing issues and the troubleshooting guide first.
+          required: true

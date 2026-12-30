@@ -1,0 +1,89 @@
+---
+title: Next.js consent for GA4 through GTM
+description: Implementation contract, setup runbook, verification steps and EU/EEA privacy operations guides for consent-gated GA4 through Google Tag Manager in a Next.js example.
+---
+
+**Build and verify a Next.js analytics integration that waits for an informed choice. Use the accompanying guides to assess and operate your deployment.**
+
+This site is the documentation for the `nextjs-gtm-ga4-consent` repository: a planned Next.js App Router example that will load GA4 only through Google Tag Manager after a valid privacy choice, plus the setup, verification and EU/EEA operations guides a controller needs before launch.
+
+:::caution[Status and legal scope]
+The guides, blank templates and static documentation site are published. The runnable example app, GTM consent template, automated test suites and release rehearsal are tracked in the open issues (`A01`–`A09`, `D01`–`D05`, `C01`–`C02`, `R01`); wherever a behavior is specified but not yet implemented, it is marked as planned. **Nothing here is legal advice or a compliance guarantee.** EU/EEA rules are the baseline; every deployment needs local legal review and must keep analytics off when a valid basis, safeguards or evidence are missing.
+:::
+
+## Reader path
+
+Follow the path in order for a new deployment. Each step states the expected result so you can tell whether it worked before moving on.
+
+1. **[Quickstart](./start/quickstart/)** — clone the repository, run the docs locally without accounts and learn which parts are implemented.
+2. **Implementation** — understand the contract before touching a container:
+   - [Consent contract](./implementation/consent/) — storage, validation, UI, withdrawal and proof adapter.
+   - [Tracking lifecycle](./implementation/tracking/) — build-time guards, loader states, GTM consent template and cleanup.
+   - [Routes, events and leads](./implementation/events/) — route map, dedupe, event mapping and the synthetic lead endpoint.
+3. **Setup** — reproduce the vendor side:
+   - [GA4 property setup](./setup/ga4/) — dedicated sandbox property, disabled Enhanced Measurement and minimization settings.
+   - [GTM container runbook](./setup/gtm/) — consent template, two Data Layer Variables, three tags and publishing.
+   - [Build, deploy and disable](./setup/deploy/) — environment variables, production gating, Pages boundary and turning it off.
+4. **Verification** — prove the boundary:
+   - [Browser and network checks](./verify/browser/) — clean-profile matrix, expected request table and sanitized recording.
+   - [Tag Assistant and DebugView](./verify/tag-assistant/) — Preview ordering, clean-session comparison and key events.
+   - [Troubleshooting and recovery](./verify/troubleshooting/) — duplicate or missing events, late loads and both rollback methods.
+5. **Compliance** — the 18 controller guides with rationale, procedure, blank evidence, synthetic examples and failure actions:
+   - [Personalization (P01–P03)](./compliance/personalize/)
+   - [Legal and policy (L01–L07)](./compliance/legal/)
+   - [Technical controls (T01–T04)](./compliance/technical/)
+   - [Operations (O01–O04)](./compliance/operations/)
+6. **Templates** — blank forms to copy into private storage:
+   - [Privacy notice](./templates/privacy/) · [Cookie notice and inventory](./templates/cookies/) · [Evidence and governance records](./templates/evidence/) · [Rights, incidents and changes](./templates/rights/)
+7. **Operations** — keep it accountable after launch:
+   - [Launch sign-off](./operations/launch/) · [Recurring review](./operations/review/) · [Rollback and emergency stop](./operations/rollback/)
+8. **[References](./references/)** — authoritative primary sources with the date they were checked.
+
+## How a choice travels
+
+```text
+Visitor action                App (browser)                         GTM container                 GA4
+-------------                 -------------                         -------------                 ---
+First visit              -->  unknown -> effective denial
+                              no GTM, no vendor queue, no cookies
+
+Reject optional          -->  refusal stored for fixed lifetime
+                              no Google requests
+
+Allow analytics          -->  save -> read back -> validate
+                              loader starts once
+                              dataLayer + GTM script         -->  Consent Initialization:
+                              bridge: exampleConsentGet()         all four types denied
+                                                                    updateConsentState:
+                                                                    analytics_storage granted
+                              exampleConsentAck()            <--  only for a valid true choice
+                              emit eligible route event      -->  Google tag (send_page_view=false)
+                                                                    page_view                      -->  one page view
+                              accepted synthetic lead        -->  generate_lead (bare)         -->  one lead
+
+Withdraw analytics       -->  gate closes synchronously
+                              all four types denied          -->  inspect residual traffic
+                              clear queues, notify tabs,
+                              delete visible owned _ga* cookies
+```
+
+## What is verifiable now
+
+- `pnpm check:docs` builds this site, checks every internal link and asset under the Pages base path, checks the required guide IDs and templates, and scans tracked files for forbidden private content.
+- The site has no analytics, no third-party fonts, no embeds and no reader tracking. Local search runs against a static Pagefind index built with the site.
+- The [blank templates](./templates/privacy/) are downloadable files in the repository and work offline once saved.
+
+## How to turn it off
+
+- **Example app (planned):** clear `NEXT_PUBLIC_GTM_ID` and rebuild/redeploy, or deploy the previous build. Never leave an old build serving a stale ID.
+- **GTM:** publish the previous named container version or pause the tags. Container changes do not need an app release.
+- **Docs:** revert to a good commit on `main` or re-run the Pages workflow for a verified commit.
+- **Visitor-level:** the footer's **Withdraw analytics** control closes the app gate immediately and removes visible owned analytics cookies. It cannot recall requests already sent; historical erasure is a separate rights process.
+
+See [Rollback and emergency stop](./operations/rollback/) for the full sequence.
+
+## Maintenance
+
+All pages carry a **Last reviewed** date. Public docs are reviewed when behavior, guidance or references change, and on the cadence in [Recurring review](./operations/review/). Issue IDs shown in the guides map to the repository's GitHub issues, where acceptance criteria and progress live.
+
+Last reviewed: 2026-12-30.
