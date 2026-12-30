@@ -84,6 +84,15 @@ The consent template sets four consent types to `denied` by default (`analytics_
 - Work is tracked in the repository's [issue tracker](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues) using stable IDs for the example, documentation, CI, rehearsal and compliance guides.
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) cover safe contributions and private vulnerability reporting.
 
+## Agent skills
+
+The root [`skills/`](skills) folder packages the repository's guidance as Agent Skills (`SKILL.md` with YAML frontmatter), one for implementation and one for follow-up compliance operations:
+
+- [`nextjs-consent-ga4-integration`](skills/nextjs-consent-ga4-integration/SKILL.md) — implement, review or debug the Next.js consent gate, versioned choice cookie, Consent Mode v2 template, gated GTM loader, allowlisted `agency_page_view`/`agency_lead` events and verification matrix.
+- [`ga4-consent-followup`](skills/ga4-consent-followup/SKILL.md) — run the controller, legal, technical and operational follow-up (`P01`–`P03`, `L01`–`L07`, `T01`–`T04`, `O01`–`O04`) with checklists, definitions of done, private evidence templates, rollback, launch sign-off and recurring review.
+
+The skills are self-contained summaries; the linked documentation pages remain the normative source and nothing here is legal advice.
+
 ## Private launch checklist
 
 Copy the blank forms from the documentation to private storage before filling them in. Never commit completed forms, real consent records, account screenshots, network captures or contracts to this repository or to public issues.
