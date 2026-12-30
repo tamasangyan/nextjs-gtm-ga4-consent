@@ -24,7 +24,7 @@ Use this skill to implement or audit the browser-side consent gate, the GTM cont
 - No GA measurement ID, API secret, direct gtag.js install, iframe fallback, preconnect, DNS hint, server-side tracking or advanced cookieless ping in the app. The measurement ID lives only in the GTM container; use placeholders such as `G-XXXXXXXXXX` in public notes.
 - Only `analytics_storage` may ever be granted. `ad_storage`, `ad_user_data` and `ad_personalization` stay `denied` in every state and update. No advertising, remarketing, User-ID, user-provided data, Signals or data sharing.
 - Only the fixed route map (`/`, `/about`, `/contact`) may load GTM and emit a page view. Excluded, error, unknown, API, preview and query/hash-bearing routes stay inert.
-- No personal data, form values, tokens, emails, names, referrers, search terms, timestamps or client identifiers in events, URLs, cookies or logs.
+- No personal data, form values, tokens, emails, names, referrers, search terms, timestamps or client identifiers in event payloads, URLs or logs; the choice cookie carries only the required schema, including `decidedAt`/`expiresAt`.
 - `NEXT_PUBLIC_GTM_ID` is blank by default. Previews, docs builds, tests that expect disabled mode and any build without an explicit matching origin stay blank. Never commit a live ID, cookie, capture or account screenshot.
 - Use synthetic data and placeholders only (`GTM-XXXXXXX`, `G-XXXXXXXXXX`, `https://example.test`). Completed evidence stays in private storage.
 
@@ -263,24 +263,21 @@ const apply = (granted) => {
   });
 };
 
-let initialised = false;
-try {
-  apply(callInWindow('exampleConsentGet'));
+const initial = callInWindow('exampleConsentGet');
+if (typeof initial !== 'boolean') {
+  apply(false);
+  data.gtmOnFailure();
+} else {
+  apply(initial);
   callInWindow('exampleConsentAck');
   callInWindow('exampleConsentRegister', (granted) => {
     apply(granted === true);
   });
-  initialised = true;
-} catch (error) {
-  apply(false);
-}
-
-if (initialised) {
   data.gtmOnSuccess();
-} else {
-  data.gtmOnFailure();
 }
 ```
+
+This body avoids `try`/`catch`, which GTM's template sandbox may reject. Defaults are already denied before any bridge call, so if a bridge call throws, the tag fails without granting anything; non-boolean bridge results explicitly call `data.gtmOnFailure()` with consent denied. Do not add Custom HTML or delays to compensate.
 
 ### Variables, tags and triggers
 
@@ -425,7 +422,7 @@ Record sanitized results privately: date/UTC time, tester, browser/version, buil
 
 ### GTM Preview, Tag Assistant, GA4 DebugView and clean browser
 
-1. **No choice stored:** Consent Initialization – All Pages returns success; all four keys `denied`; Google tag and both GA4 event tags did not fire; no GA4 request.
+1. **No choice stored (denied startup):** no `gtm.js` request, no GTM tag fires, no GA4 request and no `_ga*` cookie; the app stays idle. Verify the template's default denial separately in an isolated template test (defaults all denied before reading the bridge; missing, invalid or hostile bridge values stay denied) and again in Preview once the container loads for a granted session or after withdrawal.
 2. **Accept analytics:** bridge getter returns `true`; `updateConsentState` runs; updated state (`analytics_storage: granted`, ad keys `denied`) appears **before** the Google tag or any event tag fires; `exampleConsentAck` was called after `updateConsentState`; `agency_page_view` fires once after acknowledgement; Google tag fires on Initialization – All Pages with `send_page_view=false` and sends no automatic page view.
 3. **Route events:** `/ -> /about -> /contact` yields one `agency_page_view` per distinct path and one mapped GA4 `page_view` with the expected `page_location`/`page_title`; no Enhanced Measurement duplicate.
 4. **Lead:** one synthetic submission yields one `agency_lead` (only `event`) and one `generate_lead` with no submission parameters.

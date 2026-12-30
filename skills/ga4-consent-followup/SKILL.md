@@ -376,8 +376,8 @@ Use when analytics must stop now: a failed gate, unexpected traffic, a bad conta
 
 | Situation | First action | Then |
 | --- | --- | --- |
-| Bad or unapproved GTM container change | Pause affected measurement tags or publish previous named version | Re-run Preview and clean-browser smoke tests; record version and reason (`O02`) |
-| Suspected app-side issue (ID exposed, pre-consent load, bad route, header/CSP missing) | Clear `NEXT_PUBLIC_GTM_ID` and rebuild/redeploy, or restore previous known-good build | Purge stale assets/CDN cache; retest a denied load in a clean profile |
+| Bad or unapproved GTM container change | Pause affected measurement tags (or publish a previous named version only after confirming it pauses or removes the offending tags) | Re-run Preview and clean-browser smoke tests; record version and reason (`O02`) |
+| Suspected app-side issue (ID exposed, pre-consent load, bad route, header/CSP missing) | Clear `NEXT_PUBLIC_GTM_ID` and rebuild/redeploy (or restore a previous known-good build only after confirming it does not load the offending code) | Purge stale assets/CDN cache; retest a denied load in a clean profile |
 | Suspected data leak in outbound payloads | Stop collection as above and preserve minimal evidence privately | Assess breach duties (`O03`), rotate secrets if exposed, fix and retest |
 | Compromised account | Revoke sessions/keys, remove or restrict account, enable/verify MFA | Pause container or disable ID; review changes and evidence |
 | Docs site issue (broken links, leaked content) | Revert bad commit on `main` or rerun Pages for verified commit | Run `pnpm check:docs`; confirm smoke checks under base path |
@@ -388,7 +388,7 @@ When in doubt, do both: pause the container **and** clear the ID with a rebuild/
 **Step-by-step emergency stop:**
 
 1. **Declare and assign.** Name an incident lead and recorder; start a UTC timeline; use a private incident channel.
-2. **Stop collection.** Pause measurement tags in GTM or publish the previous named version; or clear `NEXT_PUBLIC_GTM_ID` in the deployment environment and rebuild/redeploy, or restore the previous known-good build. Purge stale CDN/browser assets. Rotate leaked credentials and revoke sessions.
+2. **Stop collection.** Pause the affected measurement tags in GTM, or clear `NEXT_PUBLIC_GTM_ID` in the deployment environment and rebuild/redeploy. Publish a previous named version or restore a previous build only after confirming it pauses or removes the offending tags, or loads no GTM ID. Purge stale CDN/browser assets. Rotate leaked credentials and revoke sessions.
 3. **Contain.** Restrict affected routes or accounts, disable unapproved sharing, and check other environments (previews, staging, docs) for the same issue.
 4. **Preserve limited evidence.** Record UTC time, build SHA, container version, affected routes, sanitized request observations and who did what. Do not copy personal data, full cookies, live IDs or raw captures into tickets or public issues.
 5. **Assess and escalate.** Escalate to processors without undue delay. Assess whether personal data was involved and the risk to individuals; document breach decisions and notifications per `O03` (authority without undue delay and where feasible within 72 hours of awareness; affected people without undue delay for high risk unless an exception applies).
