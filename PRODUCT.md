@@ -2,7 +2,7 @@
 
 Build and verify a Next.js analytics integration that waits for an informed choice. Use the accompanying guides to assess and operate your deployment.
 
-**Current maturity:** the static documentation site and blank templates are implemented under `apps/docs`. The runnable example, GTM consent template, automated tests and release rehearsal are planned and tracked by open issues listed under [Delivery and maintenance](#delivery-and-maintenance). Nothing here is legal advice or a compliance certification; the material uses EU/EEA rules as a baseline and requires local legal review for every deployment.
+**Current maturity:** the static documentation site and blank templates are implemented under `apps/docs` and published at <https://tamasangyan.github.io/nextjs-gtm-ga4-consent/>. The runnable example, GTM consent template, automated tests and release rehearsal are planned and tracked by open issues listed under [Delivery and maintenance](#delivery-and-maintenance) and in the [issue tracker](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues). Nothing here is legal advice or a compliance certification; the material uses EU/EEA rules as a baseline and requires local legal review for every deployment.
 
 ## Who this helps
 
@@ -119,12 +119,12 @@ Work is organized in open GitHub issues with stable IDs. Every issue body lists 
 
 | Milestone | Outcome | Issue IDs |
 | --- | --- | --- |
-| Foundation | Reproducible two-app workspace with pinned runtimes, ignore rules and `PRODUCT.md` | `A01` |
-| Example | Consent storage, accessible UI, gated loader, route events, synthetic leads, sample policy pages and automated tests | `A02`–`A09` |
-| Setup guides | Starlight docs, implementation walkthrough, GA4/GTM runbook, verification and launch pack | `D01`–`D05` |
-| Privacy pack | Personalization, legal, technical and operational guides with blank templates | `P01`–`P03`, `L01`–`L07`, `T01`–`T04`, `O01`–`O04` |
-| CI and Pages | Read-only checks, contract and link checks, static-only Pages deployment | `C01`, `C02` |
-| Rehearsal | Fresh-clone, live Pages, sandbox and disabled-ID rehearsal with sanitized limitations | `R01` |
+| Foundation | Reproducible two-app workspace with pinned runtimes, ignore rules and `PRODUCT.md` | [`A01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/19) |
+| Example | Consent storage, accessible UI, gated loader, route events, synthetic leads, sample policy pages and automated tests | [`A02`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/20)–[`A09`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/27) |
+| Setup guides | Starlight docs, implementation walkthrough, GA4/GTM runbook, verification and launch pack | [`D01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/28)–[`D05`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/32) |
+| Privacy pack | Personalization, legal, technical and operational guides with blank templates | [`P01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/1)–[`P03`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/3), [`L01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/4)–[`L07`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/10), [`T01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/11)–[`T04`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/14), [`O01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/15)–[`O04`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/18) |
+| CI and Pages | Read-only checks, contract and link checks, static-only Pages deployment | [`C01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/33), [`C02`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/34) |
+| Rehearsal | Fresh-clone, live Pages, sandbox and disabled-ID rehearsal with sanitized limitations | [`R01`](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues/35) |
 
 **Review roles:** an engineering owner, a privacy lead and an analytics or GTM owner are named for each deployment, with deputies. Public documentation changes are reviewed like code; changes to tags, events, consent storage or data fields require privacy review before merge.
 

@@ -4,7 +4,7 @@ A Next.js example for consent-gated GA4 through Google Tag Manager, with setup, 
 
 ## Status and legal scope
 
-- **Current state:** the documentation site in [`apps/docs`](apps/docs) is implemented as a static Astro Starlight build and deploys to GitHub Pages after checks pass. The runnable Next.js example, inspectable GTM consent template, automated test suites and release rehearsal are planned and tracked in the [delivery plan](PRODUCT.md#delivery-and-maintenance). Commands for the example are documented once the corresponding code is in the tree.
+- **Current state:** the documentation site in [`apps/docs`](apps/docs) is implemented as a static Astro Starlight build and deploys to GitHub Pages after checks pass. The runnable Next.js example, inspectable GTM consent template, automated test suites and release rehearsal are planned and tracked in the [delivery plan](PRODUCT.md#delivery-and-maintenance) and the [open issues](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues). Commands for the example are documented once the corresponding code is in the tree.
 - **Nothing here runs analytics.** The docs site loads no analytics, no third-party fonts and no third-party search. The planned example must make zero Google requests with a blank `NEXT_PUBLIC_GTM_ID`.
 - **Not legal advice.** The guides use EU/EEA rules (GDPR and ePrivacy) as a baseline. National law, supervisory-authority guidance and vendor terms differ and change. Each controller must obtain local legal review and keep analytics off when it cannot establish a valid legal basis, safeguards and evidence.
 - **No compliance guarantee.** Following the checklist makes a deployment auditable; it does not certify compliance.
@@ -80,7 +80,8 @@ The consent template sets four consent types to `denied` by default (`analytics_
 
 - [PRODUCT.md](PRODUCT.md) — product definition, user journeys, trust boundaries, contract summary, delivery milestones and non-goals.
 - [Documentation source](apps/docs/src/content/docs/index.mdx) — start with the [quickstart](apps/docs/src/content/docs/start/quickstart.md), then follow the reader path through implementation, setup, verification, compliance, templates, operations and [references](apps/docs/src/content/docs/references.md).
-- The rendered documentation site is deployed from `main` by `.github/workflows/pages.yml` to GitHub Pages. The live URL appears in the repository's GitHub Pages environment once the first deployment succeeds.
+- The rendered documentation site is live at <https://tamasangyan.github.io/nextjs-gtm-ga4-consent/> and is deployed from `main` by `.github/workflows/pages.yml` to GitHub Pages after checks pass.
+- Work is tracked in the repository's [issue tracker](https://github.com/tamasangyan/nextjs-gtm-ga4-consent/issues) using stable IDs for the example, documentation, CI, rehearsal and compliance guides.
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) cover safe contributions and private vulnerability reporting.
 
 ## Private launch checklist
